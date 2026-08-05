@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow — Mapa de ocupación</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>CampusFlow</h1>
+    <p class="subtitle">Red distribuida de monitoreo de ocupación en tiempo real</p>
+    <span id="connection-status" class="status status--offline">Conectando…</span>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Espacios monitoreados</h2>
+      <div id="nodes-grid" class="nodes-grid">
+        <p id="nodes-empty" class="empty-message">Cargando espacios…</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Horas pico por zona</h2>
+      <p class="panel-hint">Calculado con el job MapReduce sobre el histórico de lecturas.</p>
+      <div id="peak-hours" class="peak-hours">
+        <p class="empty-message">Cargando análisis…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

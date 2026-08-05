@@ -1,0 +1,270 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --free: #22c55e;
+  --occupied: #ef4444;
+  --unknown: #38bdf8;
+  --offline: #64748b;
+  --accent: #38bdf8;
+  --border: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status--online {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--free);
+}
+
+.status--offline {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--muted);
+}
+
+main {
+  padding: 24px 32px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 2fr 1fr;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: -8px;
+}
+
+.empty-message {
+  color: var(--muted);
+}
+
+.zone-section + .zone-section {
+  margin-top: 22px;
+}
+
+.zone-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.zone-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.zone-summary {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.node-card {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #0b1222;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.node-card--free {
+  border-left-color: var(--free);
+}
+
+.node-card--occupied {
+  border-left-color: var(--occupied);
+}
+
+.node-card--unknown {
+  border-left-color: var(--unknown);
+}
+
+.node-card--offline {
+  border-left-color: var(--offline);
+  opacity: 0.6;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+.node-card.pulse {
+  animation: pulse-ring 0.7s ease-out;
+}
+
+.node-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.node-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.node-card .node-id {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.node-card .node-state {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.node-state--free {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--free);
+}
+
+.node-state--occupied {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--occupied);
+}
+
+.node-state--unknown {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--unknown);
+}
+
+.node-state--offline {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--offline);
+}
+
+.node-card .node-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.node-card button {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.node-card button:hover {
+  background: var(--accent);
+  color: #0b1222;
+}
+
+.node-card button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.peak-hours table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.peak-hours th,
+.peak-hours td {
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.peak-hours .bar-cell {
+  width: 40%;
+}
+
+.bar-track {
+  background: #0b1222;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 10px;
+}
+
+.bar-fill {
+  background: var(--accent);
+  height: 100%;
+}
